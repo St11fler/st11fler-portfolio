@@ -992,6 +992,261 @@
         ::-webkit-scrollbar-thumb:hover {
             background: linear-gradient(180deg, #00ccff, #9020dd);
         }
+
+        /* ===== PROJECT MODAL ===== */
+        .project-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .project-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(3, 7, 18, 0.95), rgba(26, 10, 62, 0.95));
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 1.5rem;
+            max-width: 1200px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(3, 7, 18, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .modal-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .modal-title .project-icon {
+            font-size: 2.5rem;
+        }
+
+        .modal-title h2 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #00f3ff, #b026ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff5555;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 0, 0, 0.4);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .demo-container {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .demo-title {
+            color: #00f3ff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #00f3ff, #0088ff);
+            border: none;
+            border-radius: 0.5rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 243, 255, 0.4);
+        }
+
+        .demo-btn:active {
+            transform: translateY(0);
+        }
+
+        .demo-output {
+            background: #000;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            font-family: 'Fira Code', monospace;
+            color: #0f0;
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        .chart-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .chart-label {
+            width: 120px;
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        .chart-progress {
+            flex: 1;
+            height: 30px;
+            background: rgba(0, 243, 255, 0.1);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chart-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00f3ff, #b026ff);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.5rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: width 1s ease-out;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .feature-card {
+            background: rgba(0, 243, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            background: rgba(0, 243, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-card h4 {
+            color: #00f3ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                margin: 1rem;
+                max-height: 95vh;
+            }
+
+            .modal-header {
+                padding: 1.5rem;
+            }
+
+            .modal-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1466,8 +1721,8 @@
                         <span class="tech-tag">AWS</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="project-link">Live Demo</a>
-                        <a href="#" class="project-link">GitHub</a>
+                        <a href="#" class="project-link" data-project="ai-analytics" data-demo="live">Live Demo</a>
+                        <a href="#" class="project-link" data-project="ai-analytics" data-demo="github">GitHub</a>
                     </div>
                 </div>
 
@@ -1491,8 +1746,8 @@
                         <span class="tech-tag">Web3</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="project-link">Live Demo</a>
-                        <a href="#" class="project-link">Case Study</a>
+                        <a href="#" class="project-link" data-project="metaverse" data-demo="live">Live Demo</a>
+                        <a href="#" class="project-link" data-project="metaverse" data-demo="casestudy">Case Study</a>
                     </div>
                 </div>
 
@@ -1516,8 +1771,8 @@
                         <span class="tech-tag">Redis</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="project-link">Live Demo</a>
-                        <a href="#" class="project-link">Documentation</a>
+                        <a href="#" class="project-link" data-project="collab" data-demo="live">Live Demo</a>
+                        <a href="#" class="project-link" data-project="collab" data-demo="docs">Documentation</a>
                     </div>
                 </div>
 
@@ -1541,8 +1796,8 @@
                         <span class="tech-tag">IPFS</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="project-link">Whitepaper</a>
-                        <a href="#" class="project-link">GitHub</a>
+                        <a href="#" class="project-link" data-project="blockchain" data-demo="whitepaper">Whitepaper</a>
+                        <a href="#" class="project-link" data-project="blockchain" data-demo="github">GitHub</a>
                     </div>
                 </div>
 
@@ -1566,8 +1821,8 @@
                         <span class="tech-tag">AWS</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="project-link">Try It</a>
-                        <a href="#" class="project-link">Gallery</a>
+                        <a href="#" class="project-link" data-project="neural-art" data-demo="try">Try It</a>
+                        <a href="#" class="project-link" data-project="neural-art" data-demo="gallery">Gallery</a>
                     </div>
                 </div>
 
@@ -1591,8 +1846,8 @@
                         <span class="tech-tag">Azure</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="project-link">Learn More</a>
-                        <a href="#" class="project-link">Docs</a>
+                        <a href="#" class="project-link" data-project="healthtech" data-demo="learn">Learn More</a>
+                        <a href="#" class="project-link" data-project="healthtech" data-demo="docs">Docs</a>
                     </div>
                 </div>
 
@@ -1616,8 +1871,8 @@
                         <span class="tech-tag">WebGL</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="project-link">Preview</a>
-                        <a href="#" class="project-link">Paper</a>
+                        <a href="#" class="project-link" data-project="quantum" data-demo="preview">Preview</a>
+                        <a href="#" class="project-link" data-project="quantum" data-demo="paper">Paper</a>
                     </div>
                 </div>
 
@@ -1641,8 +1896,8 @@
                         <span class="tech-tag">Kubernetes</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="project-link">Dashboard</a>
-                        <a href="#" class="project-link">Architecture</a>
+                        <a href="#" class="project-link" data-project="smart-city" data-demo="dashboard">Dashboard</a>
+                        <a href="#" class="project-link" data-project="smart-city" data-demo="architecture">Architecture</a>
                     </div>
                 </div>
 
@@ -1666,8 +1921,8 @@
                         <span class="tech-tag">Docker</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="project-link">Platform</a>
-                        <a href="#" class="project-link">Free Trial</a>
+                        <a href="#" class="project-link" data-project="ai-learning" data-demo="platform">Platform</a>
+                        <a href="#" class="project-link" data-project="ai-learning" data-demo="trial">Free Trial</a>
                     </div>
                 </div>
             </div>
@@ -1801,6 +2056,22 @@
         <div class="terminal-input-line">
             <span class="terminal-prompt">st11fler@elite-dev:~$</span>
             <input type="text" id="terminal-input" autofocus>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <div class="project-icon" id="modal-icon">🤖</div>
+                    <h2 id="modal-project-title">Project Title</h2>
+                </div>
+                <button class="modal-close" id="modal-close">×</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic content will be inserted here -->
+            </div>
         </div>
     </div>
 
@@ -2349,6 +2620,1268 @@ Status: OWNED 😎`;
             terminalBody.scrollTop = terminalBody.scrollHeight;
         }
 
+        // ===== PROJECT MODALS =====
+        const projectData = {
+            'ai-analytics': {
+                icon: '🤖',
+                title: 'AI-Powered Analytics Platform',
+                demos: {
+                    live: {
+                        title: 'Live Analytics Demo',
+                        type: 'analytics'
+                    },
+                    github: {
+                        title: 'GitHub Repository',
+                        type: 'github',
+                        url: 'https://github.com/st11fler/ai-analytics'
+                    }
+                }
+            },
+            'metaverse': {
+                icon: '🎮',
+                title: 'Metaverse 3D E-commerce',
+                demos: {
+                    live: {
+                        title: '3D Store Demo',
+                        type: '3d-store'
+                    },
+                    casestudy: {
+                        title: 'Case Study',
+                        type: 'casestudy'
+                    }
+                }
+            },
+            'collab': {
+                icon: '💬',
+                title: 'Enterprise Collaboration Suite',
+                demos: {
+                    live: {
+                        title: 'Collaboration Demo',
+                        type: 'collaboration'
+                    },
+                    docs: {
+                        title: 'Documentation',
+                        type: 'docs'
+                    }
+                }
+            },
+            'blockchain': {
+                icon: '📊',
+                title: 'Blockchain Supply Chain',
+                demos: {
+                    whitepaper: {
+                        title: 'Technical Whitepaper',
+                        type: 'whitepaper'
+                    },
+                    github: {
+                        title: 'GitHub Repository',
+                        type: 'github',
+                        url: 'https://github.com/st11fler/blockchain-supply-chain'
+                    }
+                }
+            },
+            'neural-art': {
+                icon: '🎨',
+                title: 'Neural Art Generator',
+                demos: {
+                    try: {
+                        title: 'Art Generator Demo',
+                        type: 'art-generator'
+                    },
+                    gallery: {
+                        title: 'AI Art Gallery',
+                        type: 'gallery'
+                    }
+                }
+            },
+            'healthtech': {
+                icon: '🏥',
+                title: 'HealthTech Telemedicine',
+                demos: {
+                    learn: {
+                        title: 'Platform Overview',
+                        type: 'overview'
+                    },
+                    docs: {
+                        title: 'API Documentation',
+                        type: 'docs'
+                    }
+                }
+            },
+            'quantum': {
+                icon: '🎯',
+                title: 'Quantum Algorithm Visualizer',
+                demos: {
+                    preview: {
+                        title: 'Algorithm Visualization',
+                        type: 'quantum-viz'
+                    },
+                    paper: {
+                        title: 'Research Paper',
+                        type: 'paper'
+                    }
+                }
+            },
+            'smart-city': {
+                icon: '🚗',
+                title: 'Smart City IoT Dashboard',
+                demos: {
+                    dashboard: {
+                        title: 'Live Dashboard',
+                        type: 'iot-dashboard'
+                    },
+                    architecture: {
+                        title: 'System Architecture',
+                        type: 'architecture'
+                    }
+                }
+            },
+            'ai-learning': {
+                icon: '🎓',
+                title: 'AI Learning Platform',
+                demos: {
+                    platform: {
+                        title: 'Learning Platform Demo',
+                        type: 'learning-platform'
+                    },
+                    trial: {
+                        title: 'Free Trial',
+                        type: 'trial'
+                    }
+                }
+            }
+        };
+
+        function generateDemoContent(demoType, projectKey) {
+            const demos = {
+                'analytics': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">📊 Real-Time Analytics Dashboard</div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="runAnalytics()">Run Analysis</button>
+                            <button class="demo-btn" onclick="generateReport()">Generate Report</button>
+                            <button class="demo-btn" onclick="predictTrends()">Predict Trends</button>
+                        </div>
+                        <div id="demo-output" class="demo-output">
+Click a button to run analytics...
+
+Available Features:
+✓ Real-time data processing
+✓ ML-based predictions
+✓ Custom dashboards
+✓ Natural language queries
+                        </div>
+                        <div class="chart-container" id="analytics-chart">
+                            <div class="chart-bar">
+                                <div class="chart-label">User Growth</div>
+                                <div class="chart-progress"><div class="chart-fill" style="width: 0%" data-value="85">85%</div></div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="chart-label">Revenue</div>
+                                <div class="chart-progress"><div class="chart-fill" style="width: 0%" data-value="92">92%</div></div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="chart-label">Engagement</div>
+                                <div class="chart-progress"><div class="chart-fill" style="width: 0%" data-value="78">78%</div></div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="chart-label">Satisfaction</div>
+                                <div class="chart-progress"><div class="chart-fill" style="width: 0%" data-value="96">96%</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h4>🤖 AI Insights</h4>
+                            <p>Machine learning algorithms analyze patterns and provide actionable insights automatically.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>⚡ Real-Time</h4>
+                            <p>Process millions of events per second with sub-millisecond latency.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🔍 Natural Language</h4>
+                            <p>Query your data using plain English. No SQL required.</p>
+                        </div>
+                    </div>
+                `,
+                '3d-store': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">🎮 Immersive 3D Shopping Experience</div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="load3DStore()">Load Virtual Store</button>
+                            <button class="demo-btn" onclick="tryAR()">Try AR Mode</button>
+                            <button class="demo-btn" onclick="viewProducts()">Browse Products</button>
+                        </div>
+                        <div id="demo-output" class="demo-output">
+Ready to experience the future of e-commerce...
+
+🏪 Virtual Showroom Features:
+✓ Full 3D product visualization
+✓ AR try-on capabilities
+✓ Real-time inventory sync
+✓ Blockchain payments (ETH, BTC, USDC)
+✓ NFT collectibles integration
+                        </div>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h4>🌐 WebGL Powered</h4>
+                            <p>Stunning 3D graphics rendered in real-time using Three.js and custom shaders.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>📱 AR Integration</h4>
+                            <p>See products in your space before buying using WebXR and ARCore.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>⛓️ Web3 Ready</h4>
+                            <p>Decentralized payments, NFT rewards, and token-gated access.</p>
+                        </div>
+                    </div>
+                `,
+                'collaboration': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">💬 Team Collaboration Hub</div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="startVideoCall()">Start Video Call</button>
+                            <button class="demo-btn" onclick="shareScreen()">Share Screen</button>
+                            <button class="demo-btn" onclick="transcribeAI()">AI Transcription</button>
+                        </div>
+                        <div id="demo-output" class="demo-output">
+🚀 Enterprise Collaboration Platform
+
+Features:
+✓ HD video conferencing (up to 100 participants)
+✓ Screen sharing with annotations
+✓ AI-powered transcription & translation
+✓ Real-time document collaboration
+✓ Project management integration
+✓ End-to-end encryption
+                        </div>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h4>🎥 WebRTC Video</h4>
+                            <p>Crystal-clear video calls with adaptive bitrate streaming.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🤖 AI Assistant</h4>
+                            <p>Auto-transcription, meeting summaries, and action items extraction.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🔒 Secure</h4>
+                            <p>Bank-grade encryption and compliance with SOC2, GDPR, HIPAA.</p>
+                        </div>
+                    </div>
+                `,
+                'art-generator': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">🎨 Neural Art Generator</div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="generateArt()">Generate Art</button>
+                            <button class="demo-btn" onclick="applyStyle()">Apply Style</button>
+                            <button class="demo-btn" onclick="mintNFT()">Mint as NFT</button>
+                        </div>
+                        <div id="demo-output" class="demo-output">
+🎨 AI Art Generation System
+
+Enter your prompt or select a style to begin...
+
+Supported Models:
+✓ StyleGAN3 (Portraits & Faces)
+✓ DALL-E inspired architecture
+✓ Stable Diffusion
+✓ Custom GANs
+
+Generated: 50,000+ unique artworks
+NFTs Minted: 10,000+
+                        </div>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h4>🧠 GAN Technology</h4>
+                            <p>State-of-the-art generative adversarial networks for stunning results.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>⚡ Fast Generation</h4>
+                            <p>Generate high-quality images in seconds with GPU acceleration.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>💎 NFT Ready</h4>
+                            <p>One-click minting to Ethereum, Polygon, or Solana.</p>
+                        </div>
+                    </div>
+                `,
+                'quantum-viz': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">🎯 Quantum Algorithm Visualizer</div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="runShor()">Shor's Algorithm</button>
+                            <button class="demo-btn" onclick="runGrover()">Grover's Search</button>
+                            <button class="demo-btn" onclick="runQFT()">Quantum Fourier</button>
+                        </div>
+                        <div id="demo-output" class="demo-output">
+⚛️ Quantum Computing Visualization
+
+Select an algorithm to visualize:
+
+Available Algorithms:
+✓ Shor's Factorization
+✓ Grover's Search
+✓ Quantum Fourier Transform
+✓ Quantum Teleportation
+✓ VQE (Variational Quantum Eigensolver)
+
+Powered by Qiskit + Three.js
+                        </div>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h4>🌀 3D Visualization</h4>
+                            <p>Interactive 3D representations of quantum states and gates.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>📚 Educational</h4>
+                            <p>Step-by-step explanations and real-time state tracking.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🔬 Research Tools</h4>
+                            <p>Export circuits and run on real quantum hardware via IBM Q.</p>
+                        </div>
+                    </div>
+                `,
+                'iot-dashboard': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">🚗 Smart City Control Center</div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="loadTraffic()">Traffic Monitor</button>
+                            <button class="demo-btn" onclick="loadEnergy()">Energy Grid</button>
+                            <button class="demo-btn" onclick="loadEnvironment()">Environment</button>
+                        </div>
+                        <div id="demo-output" class="demo-output">
+🏙️ Smart City Dashboard - Live Data
+
+Connected Cities: 3
+Active Sensors: 10,247
+Data Points/sec: 125,000
+
+Monitoring:
+✓ Traffic flow & optimization
+✓ Energy consumption & grid management
+✓ Air quality & environmental sensors
+✓ Public transportation
+✓ Waste management
+                        </div>
+                        <div class="chart-container">
+                            <div class="chart-bar">
+                                <div class="chart-label">Traffic Flow</div>
+                                <div class="chart-progress"><div class="chart-fill" style="width: 0%" data-value="72">72%</div></div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="chart-label">Energy Usage</div>
+                                <div class="chart-progress"><div class="chart-fill" style="width: 0%" data-value="65">65%</div></div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="chart-label">Air Quality</div>
+                                <div class="chart-progress"><div class="chart-fill" style="width: 0%" data-value="88">88%</div></div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                'learning-platform': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">🎓 AI-Powered Learning Platform</div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="startCourse()">Start Course</button>
+                            <button class="demo-btn" onclick="getPersonalized()">Get Personalized Path</button>
+                            <button class="demo-btn" onclick="codingChallenge()">Code Challenge</button>
+                        </div>
+                        <div id="demo-output" class="demo-output">
+📚 Adaptive Learning System
+
+AI analyzes your learning style and creates
+a personalized curriculum just for you!
+
+Platform Stats:
+✓ 50,000+ active students
+✓ 500+ courses
+✓ 10,000+ coding challenges
+✓ 95% completion rate
+
+Topics: Web Dev, AI/ML, Cloud, Blockchain, and more!
+                        </div>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h4>🤖 AI Personalization</h4>
+                            <p>Machine learning adapts content to your learning pace and style.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>💻 Interactive Coding</h4>
+                            <p>Real coding challenges with instant feedback and automated testing.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🏆 Gamification</h4>
+                            <p>Earn badges, compete on leaderboards, and unlock achievements.</p>
+                        </div>
+                    </div>
+                `,
+                'github': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">💻 GitHub Repository</div>
+                        <div id="demo-output" class="demo-output">
+📦 Open Source Repository
+
+This project is available on GitHub!
+
+Repository includes:
+✓ Complete source code
+✓ Documentation
+✓ Setup instructions
+✓ Contributing guidelines
+✓ MIT License
+
+To view the repository:
+1. Click the link below
+2. Star ⭐ the repo if you like it!
+3. Fork and contribute
+
+Note: Some repos may be private due to client agreements.
+                        </div>
+                    </div>
+                `,
+                'docs': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">📚 Documentation</div>
+                        <div id="demo-output" class="demo-output">
+📖 Complete Documentation
+
+Comprehensive guides including:
+
+✓ Getting Started Guide
+✓ API Reference
+✓ Integration Examples
+✓ Best Practices
+✓ Troubleshooting
+✓ FAQs
+
+Documentation features:
+- Interactive API explorer
+- Code examples in multiple languages
+- Video tutorials
+- Live support chat
+                        </div>
+                    </div>
+                `,
+                'casestudy': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">📊 Case Study</div>
+                        <div id="demo-output" class="demo-output">
+📈 Success Story
+
+Project Impact:
+✓ 300% increase in user engagement
+✓ $2M+ Gross Merchandise Value
+✓ 1,000+ daily active users
+✓ 45% reduction in cart abandonment
+
+Technologies Used:
+- Three.js for 3D rendering
+- WebXR for AR experiences
+- Smart contracts for payments
+- IPFS for decentralized storage
+
+Timeline: 6 months development
+Team: 8 developers + 2 designers
+Status: Active & Growing
+                        </div>
+                    </div>
+                `,
+                'whitepaper': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">📄 Technical Whitepaper</div>
+                        <div id="demo-output" class="demo-output">
+📑 Blockchain Supply Chain - Technical Overview
+
+Abstract:
+This paper presents a blockchain-based supply chain
+tracking system using Ethereum smart contracts and IoT
+integration for real-time product verification.
+
+Sections:
+1. Introduction & Problem Statement
+2. System Architecture
+3. Smart Contract Design
+4. IoT Integration
+5. Security Analysis
+6. Performance Metrics
+7. Future Work
+
+Key Features:
+✓ Immutable tracking records
+✓ Real-time verification
+✓ Multi-party consensus
+✓ Cost reduction by 40%
+                        </div>
+                    </div>
+                `,
+                'overview': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">🏥 Platform Overview</div>
+                        <div id="demo-output" class="demo-output">
+🏥 HealthTech Telemedicine Platform
+
+HIPAA-Compliant Healthcare Solution
+
+Core Features:
+✓ HD video consultations
+✓ AI symptom checker
+✓ E-prescription system
+✓ EHR integration
+✓ Appointment scheduling
+✓ Secure messaging
+
+Platform Metrics:
+- 100,000+ patients served
+- 500+ healthcare providers
+- 99.99% uptime
+- <2min average wait time
+
+Certifications: HIPAA, SOC2, ISO 27001
+                        </div>
+                    </div>
+                `,
+                'paper': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">📄 Research Paper</div>
+                        <div id="demo-output" class="demo-output">
+🔬 Quantum Algorithm Visualization Research
+
+Published: International Conference on Quantum Computing 2024
+
+Abstract:
+We present a novel approach to visualizing quantum
+algorithms using WebGL and Three.js, making quantum
+computing concepts accessible to students and researchers.
+
+Authors:
+- Steven T. (Lead Developer)
+- Dr. Jane Smith (Quantum Advisor)
+- Prof. John Doe (Computer Science)
+
+Citations: 24
+DOI: 10.xxxx/quantum.vis.2024
+                        </div>
+                    </div>
+                `,
+                'architecture': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">🏗️ System Architecture</div>
+                        <div id="demo-output" class="demo-output">
+🏗️ Smart City IoT Architecture
+
+Microservices Architecture:
+
+Data Layer:
+├── InfluxDB (Time-series data)
+├── PostgreSQL (Relational data)
+└── Redis (Caching)
+
+Processing Layer:
+├── Apache Kafka (Stream processing)
+├── Apache Spark (Analytics)
+└── TensorFlow (ML predictions)
+
+Presentation Layer:
+├── React Dashboard
+├── D3.js Visualizations
+└── WebSocket Real-time updates
+
+Infrastructure:
+└── Kubernetes (Container orchestration)
+    ├── 20 microservices
+    ├── Auto-scaling
+    └── Multi-region deployment
+                        </div>
+                    </div>
+                `,
+                'gallery': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">🖼️ AI Art Gallery</div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="loadGallery('portraits')">Portraits</button>
+                            <button class="demo-btn" onclick="loadGallery('abstract')">Abstract</button>
+                            <button class="demo-btn" onclick="loadGallery('landscapes')">Landscapes</button>
+                        </div>
+                        <div id="demo-output" class="demo-output">
+🖼️ Neural Art Gallery
+
+Featured Collections:
+
+🎭 AI Portraits (5,000+ pieces)
+   Generated using StyleGAN3
+
+🌈 Abstract Dreams (12,000+ pieces)
+   Unique algorithmic art
+
+🌄 Digital Landscapes (8,000+ pieces)
+   AI-imagined worlds
+
+💎 NFT Collection (10,000+ minted)
+   Available on OpenSea
+
+Most Popular:
+- "Digital Consciousness #42" - 2.5 ETH
+- "Neural Sunset #128" - 1.8 ETH
+- "Abstract Mind #777" - 3.2 ETH
+                        </div>
+                    </div>
+                `,
+                'trial': () => `
+                    <div class="demo-container">
+                        <div class="demo-title">🎁 Free Trial</div>
+                        <div id="demo-output" class="demo-output">
+🎁 Start Your Free Trial
+
+Get full access to the platform for 14 days!
+
+What's Included:
+✓ Access to ALL 500+ courses
+✓ 10,000+ coding challenges
+✓ AI-powered learning path
+✓ Progress tracking & certificates
+✓ Community forum access
+✓ Mobile app access
+
+No credit card required!
+
+Trial Benefits:
+- Personalized curriculum
+- Real-time mentor support
+- Industry-recognized certificates
+- Project portfolio builder
+
+After trial: $29/month or $290/year (save 17%)
+                        </div>
+                    </div>
+                `
+            };
+
+            return demos[demoType] ? demos[demoType]() : '<div class="demo-container"><div class="demo-output">Demo content coming soon...</div></div>';
+        }
+
+        function openProjectModal(projectKey, demoKey) {
+            const project = projectData[projectKey];
+            const demo = project.demos[demoKey];
+
+            document.getElementById('modal-icon').textContent = project.icon;
+            document.getElementById('modal-project-title').textContent = project.title;
+            document.getElementById('modal-body').innerHTML = generateDemoContent(demo.type, projectKey);
+            document.getElementById('project-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Animate charts if present
+            setTimeout(() => {
+                const fills = document.querySelectorAll('.chart-fill');
+                fills.forEach(fill => {
+                    const value = fill.getAttribute('data-value');
+                    fill.style.width = value + '%';
+                });
+            }, 100);
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Interactive demo functions
+        function runAnalytics() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🔄 Running AI analysis...
+
+[████████████████████████████████████] 100%
+
+✅ Analysis Complete!
+
+Insights:
+• User engagement up 45% this quarter
+• Peak traffic: 2-4 PM weekdays
+• Mobile users: 68% (↑12%)
+• Conversion rate: 3.2% (↑0.8%)
+• Top feature: Real-time dashboards
+
+Recommendations:
+1. Optimize mobile experience
+2. Add more afternoon content
+3. A/B test new CTA buttons
+
+Generated: ${new Date().toLocaleString()}
+            `;
+        }
+
+        function generateReport() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+📊 Generating comprehensive report...
+
+Report ID: RPT-${Math.floor(Math.random() * 10000)}
+Format: PDF
+Pages: 24
+
+Sections:
+✓ Executive Summary
+✓ User Analytics
+✓ Revenue Metrics
+✓ Engagement Trends
+✓ Predictive Analysis
+✓ Recommendations
+
+⬇️ Report ready for download!
+📧 Email sent to stakeholders
+
+Time taken: 2.3 seconds
+            `;
+        }
+
+        function predictTrends() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🔮 AI Prediction Engine Running...
+
+Using ML models:
+- LSTM Neural Network
+- Random Forest
+- Gradient Boosting
+
+Predictions for next 30 days:
+
+📈 User Growth: +15.3% (±2.1%)
+💰 Revenue: +22.7% (±3.5%)
+🎯 Engagement: +8.9% (±1.8%)
+⭐ Churn Rate: -3.2% (±0.9%)
+
+Confidence Level: 94.2%
+Model Accuracy: 96.8%
+
+Next update: Real-time
+            `;
+        }
+
+        function load3DStore() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🎮 Loading WebGL 3D Store...
+
+[▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+
+✅ Virtual Store Loaded!
+
+🏪 Welcome to the Virtual Showroom
+
+Available Sections:
+- Electronics Zone (45 products)
+- Fashion District (120 items)
+- Home & Living (87 items)
+- Collectibles (NFT Gallery)
+
+Controls:
+• WASD - Move around
+• Mouse - Look around
+• E - Interact with products
+• Space - Jump
+
+👥 Current visitors: 127
+🛒 Active carts: 23
+            `;
+        }
+
+        function tryAR() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+📱 AR Mode Activating...
+
+Checking device capabilities...
+✓ WebXR supported
+✓ Camera access granted
+✓ AR session ready
+
+🎯 Point your device at a flat surface
+
+AR Features:
+• See products in real size
+• 360° product rotation
+• Virtual try-on
+• Measure with AR ruler
+• Take photos/videos
+
+Tap to place products in your space!
+            `;
+        }
+
+        function viewProducts() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🛍️ Product Catalog Loading...
+
+Featured Products:
+
+1. Virtual Sneakers NFT
+   Price: 0.5 ETH
+   Rarity: Legendary
+   ⭐⭐⭐⭐⭐
+
+2. Digital Art Collection
+   Price: 1.2 ETH
+   Items: 10 pieces
+   ⭐⭐⭐⭐⭐
+
+3. 3D Avatar Accessories
+   Price: 0.08 ETH
+   Wearables: 5 items
+   ⭐⭐⭐⭐
+
+Total Items: 350+
+New Arrivals: Daily
+            `;
+        }
+
+        function startVideoCall() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+📞 Initiating video call...
+
+WebRTC Connection:
+✓ Camera initialized (1080p)
+✓ Microphone ready
+✓ Screen share available
+✓ Bandwidth: 50 Mbps
+
+📡 Connected!
+
+Participants (3):
+• You (Host)
+• Jane Smith
+• Bob Johnson
+
+Features Active:
+🎥 HD Video
+🎤 Noise Cancellation
+💬 Live Chat
+📝 Meeting Notes
+🤖 AI Transcription
+            `;
+        }
+
+        function shareScreen() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🖥️ Screen sharing started!
+
+Sharing: Entire Screen
+Quality: 1080p @ 30fps
+Latency: 45ms
+
+Viewers can now see your screen with
+annotations and laser pointer.
+
+Screen Share Controls:
+• Pause sharing
+• Select specific window
+• Annotate on screen
+• Laser pointer tool
+
+All participants notified! ✓
+            `;
+        }
+
+        function transcribeAI() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🤖 AI Transcription Active
+
+Real-time speech-to-text enabled!
+
+Transcript:
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+[10:24 AM] Jane: "Great idea! Let's implement that feature in Q2."
+
+[10:24 AM] Bob: "Agreed. I'll draft the technical specs."
+
+[10:25 AM] You: "Perfect. I'll schedule a follow-up meeting."
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AI Features:
+✓ Real-time transcription
+✓ Speaker identification
+✓ Action items extraction
+✓ Meeting summary
+✓ 12 language support
+            `;
+        }
+
+        function generateArt() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🎨 Neural Art Generation Started...
+
+Model: StyleGAN3 + Diffusion
+Resolution: 1024x1024
+Style: Abstract/Modern
+
+[▓▓▓▓▓▓▓▓░░░░░░░░] 45%
+
+Generating layers...
+✓ Base composition
+✓ Color palette
+✓ Texture details
+⏳ Fine details...
+
+Estimated time: 15 seconds
+
+Your artwork will be unique and
+ready to mint as an NFT!
+            `;
+
+            setTimeout(() => {
+                output.innerHTML = `
+✅ Artwork Generated Successfully!
+
+Title: "Neural Dreams #${Math.floor(Math.random() * 10000)}"
+Style: Abstract Expressionism
+Colors: Cyan, Purple, Gold
+Uniqueness: 100% (verified)
+
+Actions Available:
+📥 Download (4K resolution)
+💎 Mint as NFT (0.05 ETH gas)
+🔄 Generate variation
+❤️ Add to favorites
+
+Estimated NFT value: 0.5-2 ETH
+                `;
+            }, 3000);
+        }
+
+        function applyStyle() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🎨 Style Transfer Applied!
+
+Original + "Van Gogh Starry Night"
+= Stunning new artwork!
+
+Processing:
+[████████████████████████████████] 100%
+
+✅ Style Applied Successfully!
+
+Your image now has:
+• Swirling brushstrokes
+• Vibrant color palette
+• Impressionist texture
+• Dreamy atmosphere
+
+Save or continue editing!
+            `;
+        }
+
+        function mintNFT() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+💎 NFT Minting Process
+
+Select blockchain:
+✓ Ethereum (Selected)
+○ Polygon
+○ Solana
+
+Collection: Neural Art Gallery
+Token Standard: ERC-721
+Royalties: 10%
+
+Transaction Details:
+Gas Fee: ~0.05 ETH
+Platform Fee: 2.5%
+Your Earning: 97.5%
+
+Metadata:
+✓ Image uploaded to IPFS
+✓ Description generated
+✓ Attributes assigned
+✓ Rarity calculated
+
+Ready to mint!
+(Connect wallet to continue)
+            `;
+        }
+
+        function runShor() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+⚛️ Shor's Algorithm - Integer Factorization
+
+Number to factor: 15
+Qubits required: 8
+
+Circuit:
+|0⟩ ─H─●─────QFT†─M
+|0⟩ ─H─┼─●───QFT†─M
+|0⟩ ─H─┼─┼─●─QFT†─M
+|0⟩ ─H─┼─┼─┼─────M
+|0⟩ ───X─X─X─────
+|1⟩ ─────────────
+
+Running quantum circuit...
+[████████████████] 100%
+
+✅ Factors found: 3 × 5 = 15
+
+Quantum advantage: ~exponential speedup
+Classical time: O(exp(n))
+Quantum time: O(n³)
+            `;
+        }
+
+        function runGrover() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🔍 Grover's Search Algorithm
+
+Database size: 16 items
+Target: Item #11
+Iterations: 3
+
+Quantum Circuit:
+|0⟩ ─H─●─X─●─X─H─M
+|0⟩ ─H─●─X─●─X─H─M
+|0⟩ ─H─●─X─●─X─H─M
+|0⟩ ─H─●─X─●─X─H─M
+
+Searching...
+[████████████████] 100%
+
+✅ Target found: Item #11
+Probability: 99.6%
+
+Speedup: O(√N)
+Queries: 3 (Classical would need ~8)
+            `;
+        }
+
+        function runQFT() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🌊 Quantum Fourier Transform
+
+Qubits: 4
+Input state: |5⟩
+
+QFT Circuit:
+|0⟩ ─H─R₂─R₃─R₄─╳───
+|0⟩ ───H──R₂─R₃─┼─╳─
+|0⟩ ──────H──R₂─┼─┼─╳
+|0⟩ ─────────H──╳─╳─╳
+
+Computing frequency domain...
+[████████████████] 100%
+
+✅ QFT Complete!
+
+Output: Superposition of frequency states
+Applications:
+• Period finding (Shor's algorithm)
+• Phase estimation
+• Quantum simulation
+
+Basis: {|0⟩, |1⟩, |2⟩, ..., |15⟩}
+            `;
+        }
+
+        function loadTraffic() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🚦 Traffic Management System
+
+Real-time data from 247 intersections
+
+Current Status:
+✓ Average speed: 45 km/h
+✓ Congestion level: Moderate
+✓ Incidents: 2 minor
+✓ Emergency vehicles: 1 en route
+
+Smart Features:
+• Dynamic traffic light timing
+• Route optimization
+• Incident detection
+• Predictive analytics
+
+Traffic reduced by 35% since implementation!
+            `;
+        }
+
+        function loadEnergy() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+⚡ Smart Energy Grid Monitor
+
+Real-time power consumption
+
+Current Load: 847 MW / 1200 MW (71%)
+
+Sources:
+🌞 Solar: 245 MW (29%)
+💨 Wind: 189 MW (22%)
+⚛️  Nuclear: 320 MW (38%)
+🔥 Gas: 93 MW (11%)
+
+AI Optimization:
+✓ Peak shaving active
+✓ Load balancing enabled
+✓ Renewable priority mode
+
+Energy saved today: 23,000 kWh
+Cost savings: $2,847
+            `;
+        }
+
+        function loadEnvironment() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🌱 Environmental Monitoring
+
+Air Quality Index: 42 (Good)
+Temperature: 22°C
+Humidity: 58%
+Wind Speed: 12 km/h
+
+Sensor Network:
+📡 125 air quality sensors
+🌡️ 87 temperature sensors
+💧 45 water quality sensors
+🔊 34 noise monitors
+
+Alerts:
+✅ All readings normal
+✅ No pollution spikes
+✅ Water quality excellent
+
+24h trend: Improving ↗️
+            `;
+        }
+
+        function startCourse() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🚀 Starting Your Learning Journey
+
+Selected: "Full-Stack Web Development"
+
+Course Structure:
+Week 1-2: HTML, CSS, JavaScript
+Week 3-4: React & Modern Frontend
+Week 5-6: Node.js & Backend APIs
+Week 7-8: Databases & Authentication
+Week 9-10: Cloud Deployment
+Week 11-12: Final Project
+
+Interactive Features:
+✓ Video lessons (2-5 min each)
+✓ Coding challenges
+✓ Quizzes & assessments
+✓ Peer code review
+✓ 1-on-1 mentor sessions
+
+Your progress: 0% → Let's begin!
+            `;
+        }
+
+        function getPersonalized() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🤖 AI Analyzing Your Profile...
+
+[▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+
+✅ Personalized Path Created!
+
+Based on your:
+• Background: Intermediate JavaScript
+• Goals: Full-stack developer
+• Time: 10 hrs/week
+• Learning style: Visual + Hands-on
+
+Recommended Path:
+1. Advanced React (3 weeks)
+2. Node.js & Express (2 weeks)
+3. Database Design (2 weeks)
+4. DevOps Basics (1 week)
+5. Portfolio Projects (4 weeks)
+
+Estimated completion: 12 weeks
+Success probability: 94%
+            `;
+        }
+
+        function codingChallenge() {
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+💻 Daily Coding Challenge
+
+Challenge: "Two Sum Problem"
+Difficulty: Medium
+Points: 50 XP
+
+Problem:
+Given an array of integers and a target,
+find two numbers that add up to target.
+
+Example:
+Input: [2, 7, 11, 15], target = 9
+Output: [0, 1]
+
+Your Solution:
+function twoSum(nums, target) {
+  // Your code here
+}
+
+Features:
+• 15 test cases
+• Hints available
+• Multiple solutions accepted
+• Time/space complexity grading
+
+Ready to code? Start timer! ⏱️
+            `;
+        }
+
+        function loadGallery(type) {
+            const galleries = {
+                portraits: 'AI Portraits - 5,000 unique faces\nStyleGAN3 trained on diverse dataset',
+                abstract: 'Abstract Dreams - 12,000 pieces\nGenerative art with vibrant colors',
+                landscapes: 'Digital Landscapes - 8,000 scenes\nAI-imagined worlds and vistas'
+            };
+
+            const output = document.getElementById('demo-output');
+            output.innerHTML = `
+🖼️ Loading ${type} gallery...
+
+[████████████████████████████████] 100%
+
+${galleries[type]}
+
+Featured pieces:
+1. "${type} #${Math.floor(Math.random() * 1000)}" - 2.1 ETH
+2. "${type} #${Math.floor(Math.random() * 1000)}" - 1.8 ETH
+3. "${type} #${Math.floor(Math.random() * 1000)}" - 3.5 ETH
+
+Sort by: Most Popular | Newest | Price
+Filter: All | Available | Sold
+            `;
+        }
+
         // ===== EVENT LISTENERS =====
         window.addEventListener('mousemove', (e) => {
             mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -2447,12 +3980,31 @@ Status: OWNED 😎`;
                 }
             }
         });
-        
-        // Close terminal on Escape
+
+        // Project modals
+        document.querySelectorAll('.project-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const projectKey = e.target.getAttribute('data-project');
+                const demoKey = e.target.getAttribute('data-demo');
+                openProjectModal(projectKey, demoKey);
+            });
+        });
+
+        document.getElementById('modal-close').addEventListener('click', closeProjectModal);
+
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeProjectModal();
+            }
+        });
+
+        // Close modals and widgets on Escape
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 document.getElementById('terminal-widget').classList.remove('active');
                 document.getElementById('chatbot-widget').classList.remove('active');
+                closeProjectModal();
             }
         });
 
